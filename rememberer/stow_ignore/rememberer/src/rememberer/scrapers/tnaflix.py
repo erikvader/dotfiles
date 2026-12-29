@@ -10,11 +10,18 @@ def TnaFlixScraper(soup: Soup, url: ParseResult, **_kwargs) -> List[Thing]:
     except ParseException as e:
         raise UserError("wrong page") from e
 
-    title = soup.select_one("div.sectHeader > h1")
+    title = soup.select_one("div.section-header > h1")
     if not title:
         raise ParseException("couldn't find video title")
     name = scrape_text(title)
     if not name:
         raise ParseException("title name empty")
 
-    return [Thing(name=name, key=key)]
+    return [
+        Thing(
+            name=name,
+            key=key,
+            # TODO: not sure if fuzzy_body is needed here, this is copy-pasted
+            jsmark=change_color_on(title, "lime", fuzzy_body=True, style="background"),
+        )
+    ]

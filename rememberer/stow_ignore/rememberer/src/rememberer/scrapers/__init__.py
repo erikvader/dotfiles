@@ -18,10 +18,12 @@ from .hanime import hanimeScraper
 from .torrentgalaxy import torrentgalaxyScraper
 from .rutube import rutubeScraper
 from .extto import exttoScraper
+from .piratebay import piratebayScraper
 
 
 def get_scraper(hostname: SiteName) -> Optional[Scraper]:
     return {
+        "thepiratebay": piratebayScraper,
         "rarbg": rarbgScraper,
         "torrentgalaxy": torrentgalaxyScraper,
         "pornhub": PHScraper,
