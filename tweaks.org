@@ -158,6 +158,21 @@ HandlePowerKey=ignore
 To control how many login attempts is needed for locking an account
 and the timeout, edit: =/etc/security/faillock.conf=. Can reset
 manually with the ~faillock~ command.
+** autologin
+[[https://wiki.archlinux.org/title/Getty#Automatic_login_to_virtual_console][source]]
+To automatically login, edit the agetty service by:
+#+begin_src bash
+systemctl edit getty@tty1
+#+end_src
+
+Then add the ~--autologin~ flag to login automatically, the session env var to make sure
+it isn't set to simply tty.
+#+begin_src conf
+[Service]
+ExecStart=
+ExecStart=-/usr/bin/agetty --noreset --noclear --autologin erik - ${TERM}
+Environment=XDG_SESSION_TYPE=x11
+#+end_src
 ** Configure Xorg
 *** keyboard
 **** layout
