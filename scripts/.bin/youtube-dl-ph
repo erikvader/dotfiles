@@ -1,7 +1,7 @@
 #!/bin/sh
 
 exec yt-dlp \
-    -o '%(title)s-%(uploader)s-%(extractor_key)s-%(id)s.%(ext)s' \
+    -o '%(title)s-%(uploader)s-%(webpage_url_domain)s-%(extractor_key)s-%(id)s.%(ext)s' \
     --no-playlist \
     --prefer-free-formats \
     --format-sort +hdr \

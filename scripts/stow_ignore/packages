@@ -25,6 +25,20 @@ python-lib3mf
 
 # youtube-dl
 yt-dlp
+# optional dependencies
+# TODO: install these automatically --asdeps. It seems like this could change the install
+  reason of something already installed if it updates the package, but not otherwise.
+# TODO: for the other packages, make sure their install reason is explicit so they aren't
+  accidentally removed later on.
+# python-pycryptodome
+# ffmpeg
+# python-curl_cffi
+# rtmpdump
+# aria2
+# python-websockets
+# atomicparsley
+# python-mutagen
+# python-brotli
 
 # thumbnailer-metadata
 ffmpegthumbnailer
