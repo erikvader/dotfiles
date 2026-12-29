@@ -13,5 +13,8 @@ noto-fonts-cjk
 # preferred monospace font
 ttf-ubuntu-font-family
 
+# Complementary faces for ubuntu mono, used in emacs
+otf-monaspace
+
 # color emojis
 noto-fonts-emoji
