@@ -1,1 +1,4 @@
 ffmpeg
+
+# the resize script uses this
+bc
