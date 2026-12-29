@@ -7,6 +7,10 @@ After=graphical-session.target
 Type=notify
 ExecStart=emacs --fg-daemon
 
+# If emacs is downloading and comiling all packages on startup, then it takes a
+# while, so increase the default timeout
+TimeoutStartSec=10min
+
 # Emacs will exit with status 15 after having received SIGTERM, which
 # is the default "KillSignal" value systemd uses to stop services.
 SuccessExitStatus=15
