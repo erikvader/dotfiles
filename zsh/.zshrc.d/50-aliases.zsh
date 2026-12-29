@@ -28,9 +28,12 @@ alias pactree='pactree --color'
 alias pc='paccache -rv' # Keep three latest package versions in cache
 alias pcu='pc -uk0' # Remove everything of uninstalled packages
 alias yc='y -Sc' # Only keeps the latest, but also cleans AUR and repos
+# TODO: don't use yay anymore, switch to normal pacman
 alias y='yay'
 alias ys='y -Sy'
 alias ysd='ys --asdeps' # If installing an optional dependency of something
+alias ydd='y -D --asdeps'
+alias yde='y -D --asexplicit'
 alias yr='y -Rn'
 alias yrd='yr -s' # Remove, including dependencies
 alias yru='yr -c' # Remove, including usages
