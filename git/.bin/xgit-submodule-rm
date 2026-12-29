@@ -6,6 +6,11 @@
 
 set -e
 
+if (($# == 0)); then
+    echo I require arguments >&2
+    exit 1
+fi
+
 # NOTE: When run as a git alias, the current working directory is changed to repo top
 # level and this env var is set to where the script was actually called from.
 # See man 1 git-config

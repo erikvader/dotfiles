@@ -35,6 +35,7 @@
 	rbm = rbi --keep-base # {= --onto (log) B...C}
 	# restore
 	re = restore # {tree <- index/HEAD, aka discard changes}
+	rer = re --recurse-submodules
 	rei = re --staged # {index <- HEAD, aka unstage}
 	reiw = rei --worktree # {tree,index <- HEAD, aka unstage and discard}
 	# merge
@@ -43,6 +44,7 @@
 	mef = me --ff-only
 	# reset
 	rs = reset
+	rsr = rs --recurse-submodules
 	rsh = rs --hard
 	rshu = rsh @{upstream}
 	# squash
@@ -52,7 +54,7 @@
 	co = commit
 	coa = co --amend
 	coan = coa --no-edit
-	# diff [A..B {same as A B} | A...B {same as (merge-base A B) B}]
+	# diff [--text] [A..B {same as A B} | A...B {same as (merge-base A B) B}]
 	#TODO: create an alias that can be prefixed, like g ws d, or something, which will
 	#toggle how whitespace is interpreted by the following command. It should enable
 	#ignore-space-change, both for normals diffs and color moved. There are env variables
@@ -82,13 +84,16 @@
 	ft = fetch --tags
 	# pull
 	pl = pull
-	plr = pl --rebase
+	plb = pl --rebase
+	plr = pl --recurse-submodules=on-demand
 	# push
 	ps = push
+	psr = ps --recurse-submodules=on-demand
 	psd = ps --delete
 	psforce = ps --force-with-lease
 	# switch
 	sw = switch
+	swr = sw --recurse-submodules
 	swd = sw --detach
 	swc = sw --create
 	# submodule
@@ -101,9 +106,12 @@
 	mr = !xgit-submodule-rm # [--force|-f] [--] <path>...
 	# foreach
 	fe = !: reset && xgit-foreach # [options] [--] <command>...
+	# show
+	sh = show # [<rev>:<path> {print file at path from rev}] [<rev> {show commit}]
 	# log [A..B {same as ^A B} | A...B {same as A B ^(merge-base A B)}]
 	l = log --boundary --graph --pretty=oneline2 --date=relative # [--no-graph]
 	la = l --all
+	ld = l --diff-filter=D --stat # -- '**/'<name> {Only show commits that deleted name}
 	# {These pickaxe flags can also be used to filter diff and show}
 	# {Consider using --stat and --all}
 	lp = log -S # <string> [--pickaxe-regex {string is extended POSIX regex instead}]
