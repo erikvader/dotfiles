@@ -9,6 +9,7 @@ resolution=720
 crf=18
 vcodec=libx265
 
+# TODO: a help flag should be added
 while getopts 'nfr:c:v:' arg; do
     case "$arg" in
         n) nodata=t ;;
@@ -60,8 +61,10 @@ ffmpeg -i "$inputfile" \
 old_size=$(stat -L --format=%s "$inputfile")
 new_size=$(stat -L --format=%s "$outputname")
 
+# TODO: can i do this without bc? It has to be installed explicitly
 echo The file is "0$(bc <<< "scale=2; $new_size / $old_size")" of its original size
 
+# TODO: flag to keep the original?
 mv -f "$outputname" "$inputfile"
 
 # Measurement results

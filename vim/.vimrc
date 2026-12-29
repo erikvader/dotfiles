@@ -1,6 +1,8 @@
 " Don't make vim vi compatible. This option must be at the very top
 set nocompatible
 
+" TODO: make the clipboard work, i.e. the + register
+
 " --- whitespace ---
 
 " Copy indent from previous line

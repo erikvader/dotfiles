@@ -1,11 +1,12 @@
 #!/bin/bash
 
-# Spawn a process as a daemon
+# Spawn a process as a daemon. Consider using systemd-run instead.
 
 set -eu
 
 # TODO: should probably make sure the spawned process doesn't hog the current working
-# directory? Can't spawn executables with relative arguments if this is done.
+# directory? Can't spawn executables with relative arguments if this is done. It can,
+# e.g., prevent a usb stick from being unmounted because the daemon has it as its PWD.
 # cd /
 
 if [[ $# -le 0 ]]; then
@@ -13,6 +14,9 @@ if [[ $# -le 0 ]]; then
     exit 1
 fi
 
-# TODO: this will become a session leader, which means it can acquire a tty if it wants
-# to, which could be a problem?
+# NOTE: this will become a session leader, which means it can acquire a tty if it wants
+# to, which could be a problem in rare cases. The correct order of operations is to first
+# fork, then setsid and lastly fork again, that would make sure the process isn't a
+# session leader. But this isn't possible to achieve with the setsid executable as far as
+# i know, only by calling the syscalls directly.
 exec setsid --fork "$@" &>/dev/null </dev/null
