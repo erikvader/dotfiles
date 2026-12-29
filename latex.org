@@ -1,17 +1,42 @@
 #+STARTUP: overview entitiesplain
 
+* new doc template
+#+BEGIN_SRC latex
+\documentclass[12pt,a4paper]{article}
+\usepackage[swedish]{babel} %göra så att autogenererade saker blir på svenska
+\usepackage[T1]{fontenc} %rendera åäö bättre
+\usepackage[utf8]{inputenc} %använda utf-8
+\usepackage[parfill]{parskip} %gör så att styckena blir den "rätta" sorten
+\usepackage[indention=0.5cm]{caption}
+\usepackage{mathtools}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+
+\title{title}
+\author{author}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\newpage
+\tableofcontents
+\newpage
+
+\end{document}
+#+END_SRC
 * counters
 ** auto reset counters
 [[https://tex.stackexchange.com/questions/35782/how-to-split-a-latex-document-using-parts-and-chapters][stackoverflow]] refers to [[https://texfaq.org/FAQ-addtoreset][texfaq]]
 or just
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \setcounter{section}{0}
-#+END_EXPORT
+#+END_SRC
 ** change how sections are shown
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \renewcommand{\thepart}{\arabic{part}}
 \renewcommand{\thesection}{\Alph{section}}
-#+END_EXPORT
+#+END_SRC
 * figures
 ** floatbarrier
 #+BEGIN_SRC latex
@@ -29,9 +54,9 @@ asd}
 #+END_SRC
 * graphics
 ** cropping
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \includegraphics[trim=left bottom right up,clip]{file.jpg}
-#+END_EXPORT
+#+END_SRC
 * titlesec
 ** Change title formatting
 
@@ -50,14 +75,14 @@ example
 #+END_SRC
 
 simple form
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \titleformat*{\section}{\LARGE}
-#+END_EXPORT
+#+END_SRC
 
 ** newpage on every section
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \newcommand{\sectionbreak}{\newpage}
-#+END_EXPORT
+#+END_SRC
 * hyphenation and margins
 ** hyphenation manually
 What breaks lines and what can't is decided by babel.
@@ -82,15 +107,15 @@ Hyphenation for a word globally can be set with:
 Prevent hypenation and make stuff be together with \mbox.
 
 Also with this from amsmath:
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \nobreakdash-
-#+END_EXPORT
+#+END_SRC
 
 A better solution:
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \useshorthands{"}
 \defineshorthand{"-}{\babelhyphen{nobreak}}
-#+END_EXPORT
+#+END_SRC
 The first line says that user-defined shorthands are to be defined and that they will start with a ~"~.
 The second line says that ~"-~ should be replaced with a hyphen that can not be broken.
 It is also totally possible to just do a ~\newcommand~ that expands to babelhyphen.
@@ -163,7 +188,7 @@ text text text
 \end{titlepage}
 #+END_SRC
 ** staffans fula
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \large
 \begin{center}
    \textbf{Automata and Logic in IT System Modelling}\\
@@ -173,7 +198,7 @@ text text text
 Erik Rimskog       \hfill Uppsala University\\
 Björn Thomsson     \hfill \today\\
 Patrik Johansson\\
-#+END_EXPORT
+#+END_SRC
 * math
 ** calligraphy
 Add fancy letters for math
@@ -196,28 +221,28 @@ $\vphantom{\int^0}\smash[t]{\vdots}$
 #+END_SRC
 * tables
 ** booktabs
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \toprule
 \midrule
 \cmidrule
 \bottomrule
-#+END_EXPORT
+#+END_SRC
 ** different kinds
 - tabularx för fixed size table. Kan använda =X= för att få kolumner jämnt utspridda
 - tabulary för minimum size
 ** column specifiers
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \begin{tabular}{l@{stuff emellan}l}
 \begin{tabular}{>{inserted before}l<{inserted after}} % package array??
 \begin{tabular}{>{inserted before}l<{inserted after}@{stuff emellan}l}
 \begin{tabular}{*{8}{c}} % array??
-#+END_EXPORT
+#+END_SRC
 
 Skapa en egen specifier. (Behöva array??)
 ~\arraybackslash~ är för att återställa saker efter ~\centering~,  ~\raggedright~ etc.
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \newcolumntype{C}{>{\centering\arraybackslash}X}
-#+END_EXPORT
+#+END_SRC
 ** padding
 horizontal padding
 #+BEGIN_SRC latex
@@ -232,12 +257,12 @@ vertical padding
 *** alternating
 Place right before a tabular.
 The arguments are something like: {start column}{odd colors}{even colors}
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \usepackage[table]{xcolor}
 \rowcolors{1}{white}{lightgray}
 
 \definecolor{lightergray}{gray}{0.9} % nice color
-#+END_EXPORT
+#+END_SRC
 * listings
 ** font
 #+BEGIN_SRC latex
@@ -345,9 +370,9 @@ example usage
 *** don't touch target
 rita pilarna 1pt ifrån sitt target.
 gäller för vanliga streck också sadge
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \tikzset{shorten >=1pt}
-#+END_EXPORT
+#+END_SRC
 *** arrows meta
 #+BEGIN_SRC latex
 \usetikzlibrary{arrows.meta}
@@ -448,7 +473,7 @@ A tree datastructure
 #+END_SRC
 *** system structure
 squares with arrows and stuff
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \usepackage{tikz-cd} % for offsetting arrows
 \tikzset{
   shift left/.style ={commutative diagrams/shift left={#1}},
@@ -487,7 +512,7 @@ squares with arrows and stuff
   \draw[<->,decorate,decoration=snake]
       (NDJS) -- (IBW);
 \end{tikzpicture}
-#+END_EXPORT
+#+END_SRC
 *** AST
 #+BEGIN_SRC latex
 \begin{tikzpicture}[
@@ -553,7 +578,7 @@ or even better:
 \ref{asd}
 #+END_SRC
 ** bar plots
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \begin{tikzpicture}
   \begin{axis}[
   ybar,
@@ -580,29 +605,29 @@ or even better:
     \addlegendentry{Constant Value}
   \end{axis}
 \end{tikzpicture}
-#+END_EXPORT
+#+END_SRC
 ** axis options
 *** line styles
 no markers on the lines
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 no markers
-#+END_EXPORT
+#+END_SRC
 
 Change thickness on all
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 every axis plot/.append style={ultra thick}
-#+END_EXPORT
+#+END_SRC
 
 Change line join
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 every axis plot/.append style={line join=round}
-#+END_EXPORT
+#+END_SRC
 
 Tick distances, i.e. tick intervals
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 xtick distance=1
 ytick distance=0.5
-#+END_EXPORT
+#+END_SRC
 
 Add more ticks that aren't shown
 #+BEGIN_SRC latex
@@ -615,30 +640,30 @@ tick pos=left
 #+END_SRC
 
 change limits, i.e. extra padding around the plotted content
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 enlargelimits=false % no padding
 enlarge x limits=0.3 % change limits in x direction
 xmin=0
 xmax=10000
 ymin=0
 ymax=2 % set limits in absolute values
-#+END_EXPORT
+#+END_SRC
 *** cycle list
 Define custom color list. This is currently identical to the standard
 ~color list~.
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 \pgfplotscreateplotcyclelist{color list}{
   red,blue,black,yellow,brown,teal,orange,violet,cyan,green!70!black,magenta,gray
 }
 
 % in axis options
 cycle list name=color list
-#+END_EXPORT
+#+END_SRC
 *** legend
 left align text and set position
-#+BEGIN_EXPORT latex
+#+BEGIN_SRC latex
 legend style={cells={anchor=west}, legend pos=south east}
-#+END_EXPORT
+#+END_SRC
 * csvsimple
 ** example
 #+BEGIN_SRC latex
