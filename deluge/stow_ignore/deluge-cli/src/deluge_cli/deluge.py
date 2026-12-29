@@ -289,6 +289,9 @@ class Deluge:
             raise ValueError(f"Can only move to an absolute path: {new_dir}")
         if not new_dir.is_dir() and new_dir.exists():
             raise ValueError(f"Can't move to an existing non-dir: {new_dir}")
+        # TODO: there is apparently a TorrentStorageMovedEvent emitted when deluge is
+        # actually done moving the files, maybe wait for it to arrive before moving one?
+        # Or add some atom that waits for the current torrent to finish moving?
         self._call("core.move_storage", type(None), [torrent.full], str(new_dir))
 
     def queue_bottom(self, torrent: Hash):
